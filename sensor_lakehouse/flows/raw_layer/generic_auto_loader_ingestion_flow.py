@@ -2,7 +2,7 @@ import inspect
 import os
 from pyspark.sql.types import StructType
 from pyspark.sql.functions import input_file_name, expr
-from sensor_data_lakehouse.framework.flow import Flow
+from sensor_lakehouse.framework.flow import Flow
 
 
 class GenericAutoLoaderIngestionFlow(Flow):

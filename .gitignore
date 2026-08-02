@@ -4,4 +4,4 @@ venv
 /.idea/*
 /venv/
 /dist/
-src/.databricks_account_conf.yaml
+.databricks_account_conf.yaml
