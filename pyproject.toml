@@ -1,6 +1,6 @@
 [project]
 name = "sensor-data-lakehouse"
-version = "0.1.35"
+version = "0.1.55"
 description = ""
 authors = [
     {name = "Majdi SAADANI",email = "majdi.saadani@gmail.com"}

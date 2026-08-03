@@ -32,7 +32,7 @@ class DatabricksRESTAPIGateway:
         self._cache = TTLCache(maxsize=1024, ttl=cache_ttl_seconds)
 
 
-        self.files = subgateway.FileUploaderAPIGateway(self, version="2.0")
+        self.volume_management = subgateway.VolumeManagementAPIGateway(self, version="2.0")
 
     def call(self, path: str, method: str, version: str,
              content: Dict[str, str] = None,
