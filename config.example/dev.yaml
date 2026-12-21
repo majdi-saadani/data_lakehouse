@@ -1,0 +1,6 @@
+# Template of config/dev.yaml (git-ignored): copy it, then fill in the real values.
+#   cp -r config.example config
+# Read by `python -m data_lakehouse.automation --env dev` only (the Databricks jobs never read it).
+databricks:
+  host: https://dbc-xxxxxxxx-xxxx.cloud.databricks.com   # workspace URL, as shown in the browser
+  token: dapi-replace-me                                 # Settings > Developer > Access tokens

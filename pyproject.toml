@@ -1,7 +1,7 @@
 [project]
 name = "data-lakehouse"
 version = "0.1.56"
-description = ""
+description = "PySpark flows run on Databricks in three layers: raw, refined, exposed"
 authors = [
     {name = "Majdi SAADANI",email = "majdi.saadani@gmail.com"}
 ]
@@ -21,8 +21,14 @@ requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.poetry]
-packages = [{ include = "lakehouse" }]
+packages = [{ include = "data_lakehouse" }]
+
 [dependency-groups]
 dev = [
-    "pyspark (==4.1.0)"
+    "pyspark (==4.1.0)",
+    "pytest (>=9.2.0,<10.0.0)"
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,7 +1,20 @@
+# Python environments and build output
 venv
 /venv/*
+/venv/
+.venv/
+/dist/
+__pycache__/
+.pytest_cache/
+
+# IDE
 .idea
 /.idea/*
-/venv/
-/dist/
+
+# Local configuration and secrets (template: config.example/)
+config/
 .databricks_account_conf.yaml
+
+# AI assistant files, kept local
+.claude/
+CLAUDE.md
