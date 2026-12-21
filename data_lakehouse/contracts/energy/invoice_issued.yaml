@@ -1,0 +1,18 @@
+# Mirrors data-control-plane: src/data_control_plane/services/events/energy/models.py::InvoiceIssued
+type: energy.invoice.issued
+kind: fact
+key: event_id
+description: Monthly invoice of a contract.
+fields:
+  event_id: string
+  timestamp: timestamp
+  invoice_id: string
+  contract_id: string
+  customer_id: string
+  billing_month: string           # YYYY-MM
+  billed_kwh: double
+  amount_excl_tax_eur: double
+  tax_eur: double
+  amount_eur: double
+  issued_at: timestamp
+  due_date: date

@@ -1,0 +1,13 @@
+# Mirrors data-control-plane: src/data_control_plane/services/events/energy/models.py::CustomerProfile
+type: energy.customer.profile
+kind: dimension
+key: customer_id
+description: A customer.
+fields:
+  event_id: string
+  timestamp: timestamp
+  customer_id: string
+  segment: string                 # RESIDENTIAL | BUSINESS
+  region: string
+  city: string
+  created_at: timestamp

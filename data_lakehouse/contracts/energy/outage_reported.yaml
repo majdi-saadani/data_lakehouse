@@ -1,0 +1,17 @@
+# Mirrors data-control-plane: src/data_control_plane/services/events/energy/models.py::OutageReported
+type: energy.outage.reported
+kind: fact
+key: event_id
+description: Power outage at a supply point.
+fields:
+  event_id: string
+  timestamp: timestamp
+  outage_id: string
+  location_id: string
+  meter_id: string
+  customer_id: string
+  started_at: timestamp
+  ended_at: timestamp
+  duration_min: long
+  outage_cause: string            # GRID_FAILURE | WEATHER | MAINTENANCE
+  is_planned: boolean

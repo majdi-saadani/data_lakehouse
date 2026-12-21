@@ -1,0 +1,17 @@
+# Mirrors data-control-plane: src/data_control_plane/services/events/mobility/models.py::TicketPurchased
+type: mobility.ticket.purchased
+kind: fact
+key: event_id
+description: A ticket bought for a trip.
+fields:
+  event_id: string
+  timestamp: timestamp
+  ticket_id: string
+  passenger_id: string
+  trip_id: string
+  route_id: string
+  purchased_at: timestamp
+  travel_class: string            # FIRST | SECOND
+  fare_type: string               # STANDARD | DISCOUNT | SUBSCRIPTION
+  price_eur: double
+  sales_channel: string           # WEB | MOBILE_APP | COUNTER

@@ -1,0 +1,15 @@
+# Mirrors data-control-plane: src/data_control_plane/services/events/mobility/models.py::TicketRefunded
+type: mobility.ticket.refunded
+kind: fact
+key: event_id
+description: Refund of a ticket.
+fields:
+  event_id: string
+  timestamp: timestamp
+  refund_id: string
+  ticket_id: string
+  passenger_id: string
+  trip_id: string
+  refunded_at: timestamp
+  refund_reason: string           # DELAY_COMPENSATION | TRIP_CANCELLED | CUSTOMER_REQUEST
+  refund_eur: double

@@ -1,0 +1,7 @@
+# Envelope of every record of the Kinesis stream (data-control-plane: services/events/envelope.py).
+# `data` is read as JSON text here, then parsed with the fields of its type (contracts/<domain>/<type>.yaml).
+fields:
+  call_id: string
+  type: string
+  emitted_at: timestamp
+  data: string

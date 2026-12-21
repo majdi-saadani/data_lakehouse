@@ -1,0 +1,18 @@
+# Mirrors data-control-plane: src/data_control_plane/services/events/energy/models.py::Measurement
+type: energy.measurement
+kind: fact
+key: event_id
+description: Real-time reading of a grid sensor (sensors are not linked to customers or contracts).
+fields:
+  event_id: string
+  timestamp: timestamp
+  sensor_id: string
+  site_id: string
+  measurements:                   # struct
+    power_kw: double              # negative = faulty sensor (only with inject_anomalies)
+    energy_kwh: double
+    voltage_v: double
+    current_a: double
+    frequency_hz: double
+  temperature_c: double
+  status: string                  # OK | FAULT

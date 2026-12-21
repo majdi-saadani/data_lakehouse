@@ -1,0 +1,13 @@
+# Mirrors data-control-plane: src/data_control_plane/services/events/mobility/models.py::TrainDetails
+type: mobility.train.details
+kind: dimension
+key: train_id
+description: A train.
+fields:
+  event_id: string
+  timestamp: timestamp
+  train_id: string
+  train_number: string
+  train_type: string              # HIGH_SPEED | INTERCITY | REGIONAL
+  seat_capacity: long
+  operator_name: string

@@ -1,0 +1,16 @@
+# Mirrors data-control-plane: src/data_control_plane/services/events/energy/models.py::LocationDetails
+type: energy.location.details
+kind: dimension
+key: location_id
+description: A supply point, where the electricity is delivered.
+fields:
+  event_id: string
+  timestamp: timestamp
+  location_id: string
+  customer_id: string
+  address_line: string
+  postal_code: string
+  city: string
+  region: string
+  housing_type: string            # HOUSE | APARTMENT | OFFICE | SHOP
+  surface_m2: long

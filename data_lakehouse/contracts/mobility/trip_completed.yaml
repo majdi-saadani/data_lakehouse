@@ -1,0 +1,17 @@
+# Mirrors data-control-plane: src/data_control_plane/services/events/mobility/models.py::TripCompleted
+type: mobility.trip.completed
+kind: fact
+key: event_id
+description: Outcome of a trip.
+fields:
+  event_id: string
+  timestamp: timestamp
+  trip_id: string
+  train_id: string
+  route_id: string
+  trip_status: string             # ON_TIME | DELAYED | CANCELLED
+  actual_departure_at: timestamp  # null for a cancelled trip
+  actual_arrival_at: timestamp    # null for a cancelled trip
+  arrival_delay_min: long         # null for a cancelled trip
+  delay_cause: string             # SIGNALING | WEATHER | TRAFFIC | TECHNICAL | STAFF, null when on time
+  passenger_count: long           # on-board count (0 for a cancelled trip)

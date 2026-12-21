@@ -1,0 +1,16 @@
+# Mirrors data-control-plane: src/data_control_plane/services/events/mobility/models.py::TripScheduled
+type: mobility.trip.scheduled
+kind: fact
+key: event_id
+description: A trip planned on a route.
+fields:
+  event_id: string
+  timestamp: timestamp
+  trip_id: string
+  train_id: string
+  route_id: string
+  origin_station_id: string
+  destination_station_id: string
+  service_date: date
+  scheduled_departure_at: timestamp
+  scheduled_arrival_at: timestamp

@@ -1,0 +1,13 @@
+# Mirrors data-control-plane: src/data_control_plane/services/events/mobility/models.py::RouteDetails
+type: mobility.route.details
+kind: dimension
+key: route_id
+description: A route between two stations.
+fields:
+  event_id: string
+  timestamp: timestamp
+  route_id: string
+  origin_station_id: string
+  destination_station_id: string
+  distance_km: double
+  scheduled_duration_min: long

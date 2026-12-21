@@ -1,0 +1,17 @@
+# Mirrors data-control-plane: src/data_control_plane/services/events/energy/models.py::UsageConsumption
+type: energy.usage.consumption
+kind: fact
+key: event_id
+description: Daily reading of a meter.
+fields:
+  event_id: string
+  timestamp: timestamp
+  contract_id: string
+  customer_id: string
+  meter_id: string
+  location_id: string
+  usage_date: date
+  total_kwh: double
+  peak_kwh: double                # null unless the offer is PEAK_OFFPEAK
+  offpeak_kwh: double             # null unless the offer is PEAK_OFFPEAK
+  reading_type: string            # ACTUAL | ESTIMATED

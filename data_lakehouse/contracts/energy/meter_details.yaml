@@ -1,0 +1,13 @@
+# Mirrors data-control-plane: src/data_control_plane/services/events/energy/models.py::MeterDetails
+type: energy.meter.details
+kind: dimension
+key: meter_id
+description: The meter of a supply point.
+fields:
+  event_id: string
+  timestamp: timestamp
+  meter_id: string
+  location_id: string
+  customer_id: string
+  meter_type: string              # SMART | LEGACY
+  installed_at: timestamp

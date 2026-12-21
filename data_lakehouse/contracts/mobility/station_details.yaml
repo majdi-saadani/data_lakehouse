@@ -1,0 +1,15 @@
+# Mirrors data-control-plane: src/data_control_plane/services/events/mobility/models.py::StationDetails
+type: mobility.station.details
+kind: dimension
+key: station_id
+description: A railway station.
+fields:
+  event_id: string
+  timestamp: timestamp
+  station_id: string
+  station_name: string
+  city: string
+  region: string
+  latitude: double
+  longitude: double
+  platform_count: long

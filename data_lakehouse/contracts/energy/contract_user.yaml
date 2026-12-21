@@ -1,0 +1,17 @@
+# Mirrors data-control-plane: src/data_control_plane/services/events/energy/models.py::ContractUser
+type: energy.contract.user
+kind: dimension
+key: contract_id
+description: A customer's electricity contract.
+fields:
+  event_id: string
+  timestamp: timestamp
+  contract_id: string
+  customer_id: string
+  meter_id: string
+  location_id: string
+  offer: string                   # BASE | PEAK_OFFPEAK | DYNAMIC
+  subscribed_power_kva: long
+  start_date: date
+  end_date: date                  # null while the contract is active
+  status: string                  # ACTIVE | TERMINATED

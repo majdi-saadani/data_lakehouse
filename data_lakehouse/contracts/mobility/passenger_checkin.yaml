@@ -1,0 +1,13 @@
+# Mirrors data-control-plane: src/data_control_plane/services/events/mobility/models.py::PassengerCheckin
+type: mobility.passenger.checkin
+kind: fact
+key: event_id
+description: A passenger boarding a trip.
+fields:
+  event_id: string
+  timestamp: timestamp
+  ticket_id: string
+  passenger_id: string
+  trip_id: string
+  station_id: string
+  checked_in_at: timestamp

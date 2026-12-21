@@ -1,0 +1,13 @@
+# Mirrors data-control-plane: src/data_control_plane/services/events/energy/models.py::ContractTerminated
+type: energy.contract.terminated
+kind: fact
+key: event_id
+description: End of a contract (churn).
+fields:
+  event_id: string
+  timestamp: timestamp
+  contract_id: string
+  customer_id: string
+  terminated_at: timestamp
+  termination_reason: string      # MOVE | PRICE | COMPETITOR | SERVICE_QUALITY | OTHER
+  tenure_months: long

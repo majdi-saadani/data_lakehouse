@@ -1,0 +1,13 @@
+# Mirrors data-control-plane: src/data_control_plane/services/events/mobility/models.py::PassengerProfile
+type: mobility.passenger.profile
+kind: dimension
+key: passenger_id
+description: A passenger.
+fields:
+  event_id: string
+  timestamp: timestamp
+  passenger_id: string
+  loyalty_tier: string            # NONE | SILVER | GOLD | PLATINUM
+  age_band: string                # YOUTH | ADULT | SENIOR
+  home_city: string
+  created_at: timestamp

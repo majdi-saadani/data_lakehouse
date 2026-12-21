@@ -1,0 +1,14 @@
+# Mirrors data-control-plane: src/data_control_plane/services/events/mobility/models.py::TrainPosition
+type: mobility.train.position
+kind: fact
+key: event_id
+description: Real-time position of a train on a trip.
+fields:
+  event_id: string
+  timestamp: timestamp
+  train_id: string
+  trip_id: string
+  next_station_id: string
+  latitude: double
+  longitude: double
+  speed_kmh: double
