@@ -7,6 +7,9 @@ venv
 __pycache__/
 .pytest_cache/
 
+# Asset Bundle local state (databricks bundle deploy)
+.databricks/
+
 # IDE
 .idea
 /.idea/*

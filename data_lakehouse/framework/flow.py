@@ -14,7 +14,7 @@ from data_lakehouse.framework.logging import get_logger
 from data_lakehouse.framework.naming import Naming
 
 if TYPE_CHECKING:
-    from pyspark.sql import SparkSession
+    from pyspark.sql import DataFrame, SparkSession
 
 
 @dataclass(frozen=True)
@@ -89,3 +89,23 @@ class Flow:
 
     def run(self) -> None:
         raise NotImplementedError
+
+    # ------------------------------------------------------------------ write helpers
+
+    def append_stream(self, dataframe: DataFrame, table: str, checkpoint: str) -> int:
+        """Appends what is new in a streaming DataFrame to `table`, then stops (availableNow: the only
+        trigger serverless supports). The table is created on the first run. Returns the rows read."""
+        query = (dataframe.writeStream
+                 .option("checkpointLocation", checkpoint)
+                 .trigger(availableNow=True)
+                 .toTable(table))
+        query.awaitTermination()
+        rows = sum(_input_rows(progress) for progress in query.recentProgress)
+        self.log.info("stream_appended", table=table, rows=rows)
+        return rows
+
+
+def _input_rows(progress: object) -> int:
+    """numInputRows of a streaming progress (a dict in classic PySpark, an object with Spark Connect)."""
+    value = progress.get("numInputRows") if isinstance(progress, dict) else getattr(progress, "numInputRows", 0)
+    return int(value or 0)

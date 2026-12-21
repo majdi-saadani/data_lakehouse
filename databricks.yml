@@ -1,0 +1,35 @@
+# Asset Bundle of data_lakehouse: jobs (one per layer), notebooks, schemas and Volumes.
+#   databricks bundle validate -t dev
+#   databricks bundle deploy -t dev
+# The wheel is not part of the bundle: `python -m data_lakehouse.automation` pushes it to the wheels Volume,
+# and every notebook installs it from there. Catalogs (lakehouse_<env>, <domain>_<env>) are created by hand.
+bundle:
+  name: data-lakehouse
+
+include:
+  - resources/*.yml
+
+variables:
+  env:
+    description: Environment, part of every catalog name (lakehouse_<env>, <domain>_<env>)
+  kinesis_stream_name:
+    description: Kinesis stream of data-control-plane read by the raw layer
+  kinesis_region:
+    description: AWS region of the stream
+    default: eu-west-1
+  aws_secret_scope:
+    description: Databricks secret scope holding aws_access_key_id and aws_secret_access_key (read-only IAM user)
+    default: aws-kinesis
+  landing_events_path:
+    description: Folder read by the Auto Loader raw job (JSON lines of envelopes)
+
+targets:
+  dev:
+    default: true
+    # No `mode: development`: it would prefix the job names, and data-control-plane finds jobs by exact name.
+    workspace:
+      profile: data-lakehouse-dev            # databricks auth login --host <workspace URL> --profile data-lakehouse-dev
+    variables:
+      env: dev
+      kinesis_stream_name: energy-sensor-events-dev
+      landing_events_path: /Volumes/lakehouse_dev/ops/landing/events

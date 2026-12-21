@@ -1,0 +1,28 @@
+# Raw layer: files of a folder (Auto Loader) -> lakehouse_<env>.raw.<target_table>, append only.
+# Plan B of the Kinesis ingestion, and replay of data/events_sample.jsonl copied to the landing Volume.
+resources:
+  jobs:
+    raw_ingestion_autoloader:
+      name: lakehouse_raw_ingestion_autoloader
+      description: Reads the new files of source_path and appends their rows to the raw table.
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      tags:
+        project: data-lakehouse
+        layer: raw
+      parameters:
+        - name: env
+          default: ${var.env}
+        - name: log_level
+          default: INFO
+        - name: source_path
+          default: ${var.landing_events_path}
+        - name: file_format
+          default: text
+        - name: target_table
+          default: autoloader_events
+      tasks:
+        - task_key: ingestion_autoloader
+          notebook_task:
+            notebook_path: ../notebooks/raw/ingestion_autoloader.py

@@ -1,0 +1,32 @@
+# Raw layer: the Kinesis stream of data-control-plane -> lakehouse_<env>.raw.<target_table>, append only.
+# Run by the pipelines of data-control-plane under this exact name. Serverless (no cluster spec).
+resources:
+  jobs:
+    raw_ingestion_kinesis:
+      name: lakehouse_raw_ingestion_kinesis
+      description: Reads what is new in the Kinesis stream and appends it to the raw table (records as received).
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      tags:
+        project: data-lakehouse
+        layer: raw
+      parameters:
+        - name: env
+          default: ${var.env}
+        - name: log_level
+          default: INFO
+        - name: stream_name
+          default: ${var.kinesis_stream_name}
+        - name: region
+          default: ${var.kinesis_region}
+        - name: aws_secret_scope
+          default: ${var.aws_secret_scope}
+        - name: target_table
+          default: kinesis_events
+        - name: initial_position
+          default: trim_horizon
+      tasks:
+        - task_key: ingestion_kinesis
+          notebook_task:
+            notebook_path: ../notebooks/raw/ingestion_kinesis.py

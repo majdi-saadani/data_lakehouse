@@ -27,16 +27,22 @@ data_lakehouse/                  # the package shipped in the wheel
     registry.py                  #   EventRegistry: loads the YAML files, gives the Spark schema of a type
     envelope.yaml                #   {call_id, type, emitted_at, data}
     energy/  mobility/           #   one YAML file per event type: kind, key, fields of data
-  flows/raw|refined|exposed/     # one flow = one class = one file
+  flows/                         # one flow = one class = one file
+    raw/                         #   IngestionKinesisFlow, IngestionAutoloaderFlow (base: RawIngestionFlow)
+    refined/  exposed/           #   coming next
   transformations/refined/       # one transformation per refined table
   automation/                    # local tool: build the wheel and push it to the wheels Volume
+notebooks/raw/                   # one launcher notebook per job task (installs the wheel, launch(FlowClass))
+databricks.yml                   # Asset Bundle: target dev, variables
+resources/                       # unity_catalog.yml (schemas, Volumes) + one *.job.yml per job
 config.example/                  # template of config/ (git-ignored): Databricks host + token for automation
 data/events_sample.jsonl         # real envelopes of the 20 event types, produced by data-control-plane
-tests/                           # mirrors data_lakehouse/, pure Python (no Spark, no Databricks)
+tests/                           # mirrors data_lakehouse/ (+ tests/bundle), pure Python (no Spark, no Databricks)
 ```
 
-Coming next: the flows of each layer, `notebooks/` (one per job task) and the Asset Bundle
-(`databricks.yml`, `resources/`: one job per layer).
+Jobs so far: `lakehouse_raw_ingestion_kinesis` (stream → `lakehouse_dev.raw.kinesis_events`) and
+`lakehouse_raw_ingestion_autoloader` (files of `/Volumes/lakehouse_dev/ops/landing/events` →
+`lakehouse_dev.raw.autoloader_events`). Coming next: the refined and exposed layers.
 
 ## Contracts and sample events
 
@@ -66,11 +72,37 @@ cp -r config.example config          # then fill in config/dev.yaml (never commi
 poetry run pytest                    # unit tests, no Spark session, no Databricks call
 ```
 
-## Deploy the wheel
+## Deploy (dev)
+
+Once: install the [Databricks CLI](https://docs.databricks.com/aws/en/dev-tools/cli/install), log in with
+`databricks auth login --host <workspace URL> --profile data-lakehouse-dev`, and create the catalogs
+`lakehouse_dev`, `energy_dev`, `mobility_dev` (SQL editor: `CREATE CATALOG IF NOT EXISTS ...`).
+For the Kinesis job: secret scope `aws-kinesis` with `aws_access_key_id` / `aws_secret_access_key` of the
+IAM user `energy-lakehouse-reader-dev` (data-control-plane, `docs/deployment.md` § 2.1).
 
 ```bash
-poetry run python -m data_lakehouse.automation --env dev
+databricks bundle validate -t dev
+databricks bundle deploy -t dev                              # schemas, Volumes, jobs, notebooks
+poetry run python -m data_lakehouse.automation --env dev     # the wheel (needs the wheels Volume: deploy first)
 ```
 
-Cleans `dist/`, purges the Volume `/Volumes/lakehouse_dev/ops/wheels`, bumps the patch version, builds
+`automation` cleans `dist/`, purges `/Volumes/lakehouse_dev/ops/wheels`, bumps the patch version, builds
 the wheel and uploads it: the Volume always holds exactly one wheel, the one the notebooks install.
+A code change only needs `automation`; a change of `resources/`, `notebooks/` or `databricks.yml` needs
+`bundle deploy`.
+
+Run the raw jobs:
+
+```bash
+databricks bundle run raw_ingestion_kinesis -t dev
+# or, without Kinesis: copy the sample to the landing Volume and run Auto Loader
+databricks fs cp data/events_sample.jsonl dbfs:/Volumes/lakehouse_dev/ops/landing/events/events_sample.jsonl
+databricks bundle run raw_ingestion_autoloader -t dev
+```
+
+When the stream of data-control-plane is recreated (`terraform destroy` then `apply`), delete the Kinesis
+checkpoint before the next run, otherwise the job looks for positions of the old stream:
+
+```bash
+databricks fs rm -r dbfs:/Volumes/lakehouse_dev/ops/checkpoints/raw/IngestionKinesisFlow
+```

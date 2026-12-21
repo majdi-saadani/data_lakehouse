@@ -1,0 +1,55 @@
+# Schemas and Volumes of data_lakehouse (names: data_lakehouse/framework/naming.py).
+# The catalogs lakehouse_<env>, energy_<env> and mobility_<env> must exist (created once by hand).
+# Warning: `databricks bundle destroy` drops these schemas, with their tables.
+resources:
+  schemas:
+    lakehouse_raw:
+      catalog_name: lakehouse_${var.env}
+      name: raw
+      comment: Raw tables of both domains, records as received (append only)
+    lakehouse_ops:
+      catalog_name: lakehouse_${var.env}
+      name: ops
+      comment: Technical objects - Volumes wheels, checkpoints, schemas, landing; table rejected_events
+    energy_refined:
+      catalog_name: energy_${var.env}
+      name: refined
+      comment: Energy events by type (<type>_events) and transformed tables (<type>)
+    energy_exposed:
+      catalog_name: energy_${var.env}
+      name: exposed
+      comment: Energy datamart views
+    mobility_refined:
+      catalog_name: mobility_${var.env}
+      name: refined
+      comment: Mobility events by type (<type>_events) and transformed tables (<type>)
+    mobility_exposed:
+      catalog_name: mobility_${var.env}
+      name: exposed
+      comment: Mobility datamart views
+
+  volumes:
+    wheels:
+      catalog_name: lakehouse_${var.env}
+      schema_name: ${resources.schemas.lakehouse_ops.name}
+      name: wheels
+      volume_type: MANAGED
+      comment: The data_lakehouse wheel installed by the notebooks (only one, kept by automation)
+    checkpoints:
+      catalog_name: lakehouse_${var.env}
+      schema_name: ${resources.schemas.lakehouse_ops.name}
+      name: checkpoints
+      volume_type: MANAGED
+      comment: Streaming checkpoints, <layer>/<FlowClass>/<target>
+    schemas:
+      catalog_name: lakehouse_${var.env}
+      schema_name: ${resources.schemas.lakehouse_ops.name}
+      name: schemas
+      volume_type: MANAGED
+      comment: Auto Loader schema locations, <FlowClass>/<target>
+    landing:
+      catalog_name: lakehouse_${var.env}
+      schema_name: ${resources.schemas.lakehouse_ops.name}
+      name: landing
+      volume_type: MANAGED
+      comment: Files read by the Auto Loader raw job (events/ - JSON lines of envelopes)
