@@ -7,8 +7,8 @@ import requests
 import yaml
 from cachetools import TTLCache
 
-from sensor_lakehouse.framework.databricks_apis import subgateway
-from sensor_lakehouse.framework.databricks_apis.api_exception import DatabricksAPIException
+from lakehouse.framework.databricks_apis import subgateway
+from lakehouse.framework.databricks_apis.api_exception import DatabricksAPIException
 
 log = logging.getLogger(__name__)
 

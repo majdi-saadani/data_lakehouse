@@ -1,8 +1,8 @@
 import shutil
 import subprocess
 from pathlib import Path
-from sensor_lakehouse.framework.databricks_apis.databricks_rest_api_gateway import DatabricksRESTAPIGateway
-from sensor_lakehouse.framework.logging import configure_logging, get_logger
+from lakehouse.framework.databricks_apis.databricks_rest_api_gateway import DatabricksRESTAPIGateway
+from lakehouse.framework.logging import configure_logging, get_logger
 
 
 

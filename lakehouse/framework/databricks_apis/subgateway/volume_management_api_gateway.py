@@ -1,11 +1,11 @@
 from pathlib import Path
 
-from sensor_lakehouse.framework.databricks_apis.subgateway.generic_subgateway import GenericGateway
+from lakehouse.framework.databricks_apis.subgateway.generic_subgateway import GenericGateway
 
 
 from pathlib import Path
 
-from sensor_lakehouse.framework.databricks_apis.subgateway.generic_subgateway import GenericGateway
+from lakehouse.framework.databricks_apis.subgateway.generic_subgateway import GenericGateway
 
 
 class VolumeManagementAPIGateway(GenericGateway):

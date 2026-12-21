@@ -1,5 +1,5 @@
 [project]
-name = "sensor-data-lakehouse"
+name = "data-lakehouse"
 version = "0.1.56"
 description = ""
 authors = [
@@ -21,7 +21,7 @@ requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.poetry]
-packages = [{ include = "sensor_lakehouse" }]
+packages = [{ include = "lakehouse" }]
 [dependency-groups]
 dev = [
     "pyspark (==4.1.0)"

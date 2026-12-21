@@ -1,1 +1,1 @@
-from sensor_lakehouse.framework.databricks_apis.subgateway.volume_management_api_gateway import VolumeManagementAPIGateway
+from lakehouse.framework.databricks_apis.subgateway.volume_management_api_gateway import VolumeManagementAPIGateway

@@ -1,1 +1,1 @@
-# sensor_data_lakehouse
+# data_lakehouse

@@ -1,4 +1,4 @@
-from sensor_lakehouse.framework.flow import Flow
+from lakehouse.framework.flow import Flow
 
 
 class IngestSensorEvents(Flow):
