@@ -14,10 +14,13 @@ __pycache__/
 .idea
 /.idea/*
 
-# Local configuration and secrets (template: config.example/)
+# Local configuration and secrets (formats of .auth_databricks.yaml and .scope_definition.yaml: README.md)
 config/
 .databricks_account_conf.yaml
 
 # AI assistant files, kept local
 .claude/
 CLAUDE.md
+/.auth_databricks.yaml
+/.auth_aws_account.yaml
+/.scope_definition.yaml

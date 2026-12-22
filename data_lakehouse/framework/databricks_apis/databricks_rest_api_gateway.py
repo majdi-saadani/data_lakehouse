@@ -16,8 +16,8 @@ log = get_logger(__name__)
 
 
 class DatabricksRESTAPIGateway:
-    """Reads host and token from a YAML config (config/<env>.yaml), makes the HTTP calls,
-    and exposes one sub-gateway per API family (volume_management...)."""
+    """Reads host and token from a YAML file (`databricks: {host, token}`: .auth_databricks.yaml for automation),
+    makes the HTTP calls, and exposes one sub-gateway per API family (volume_management, secrets)."""
 
     def __init__(self, config_path: Path, cached: bool = True, cache_ttl_seconds: int = 10):
         with open(config_path, "r", encoding="utf-8") as f:
@@ -25,6 +25,8 @@ class DatabricksRESTAPIGateway:
 
         host = config["databricks"]["host"].rstrip("/")
         token = config["databricks"]["token"]
+        if not host.startswith("https://"):
+            raise ValueError(f"{Path(config_path).name}: databricks.host must start with https:// (the token is sent to it)")
 
         self._headers = {"Authorization": f"Bearer {token}"}
         self._workspace_url = f"{host}/api"
@@ -32,6 +34,7 @@ class DatabricksRESTAPIGateway:
         self._cache = TTLCache(maxsize=1024, ttl=cache_ttl_seconds)
 
         self.volume_management = subgateway.VolumeManagementAPIGateway(self, version="2.0")
+        self.secrets = subgateway.SecretsAPIGateway(self, version="2.0")
 
     def call(self, path: str, method: str, version: str,
              content: Dict[str, str] = None,

@@ -1,7 +1,6 @@
 # Asset Bundle of data_lakehouse: jobs (one per layer), notebooks, schemas and Volumes.
-#   databricks bundle validate -t dev
-#   databricks bundle deploy -t dev
-# The wheel is not part of the bundle: `python -m data_lakehouse.automation` pushes it to the wheels Volume,
+#   python -m automation bundle_deploy [--validate-only]   (databricks bundle validate / deploy -t dev)
+# The wheel is not part of the bundle: `python -m automation wheel_upload` pushes it to the wheels Volume,
 # and every notebook installs it from there. Catalogs (lakehouse_<env>, <domain>_<env>) are created by hand.
 bundle:
   name: data-lakehouse
@@ -27,8 +26,8 @@ targets:
   dev:
     default: true
     # No `mode: development`: it would prefix the job names, and data-control-plane finds jobs by exact name.
-    workspace:
-      profile: data-lakehouse-dev            # databricks auth login --host <workspace URL> --profile data-lakehouse-dev
+    # No workspace profile: `python -m automation bundle_deploy` gives the CLI the host and token of
+    # .auth_databricks.yaml (git-ignored).
     variables:
       env: dev
       kinesis_stream_name: energy-sensor-events-dev

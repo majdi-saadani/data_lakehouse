@@ -47,6 +47,14 @@ def use_http(monkeypatch, *responses: FakeResponse) -> FakeHttp:
     return http
 
 
+def test_host_without_https_is_refused(tmp_path):
+    path = tmp_path / ".auth_databricks.yaml"
+    path.write_text("databricks:\n  host: http://dbc-test.cloud.databricks.com\n  token: test-token\n", encoding="utf-8")
+
+    with pytest.raises(ValueError, match="must start with https://"):
+        DatabricksRESTAPIGateway(path)
+
+
 def test_upload_puts_the_file_with_the_token(monkeypatch, config, tmp_path):
     http = use_http(monkeypatch)
     wheel = tmp_path / "data_lakehouse-0.1.57-py3-none-any.whl"

@@ -31,13 +31,14 @@ data_lakehouse/                  # the package shipped in the wheel
     raw/                         #   IngestionKinesisFlow, IngestionAutoloaderFlow (base: RawIngestionFlow)
     refined/  exposed/           #   coming next
   transformations/refined/       # one transformation per refined table
-  automation/                    # local tool: build the wheel and push it to the wheels Volume
+automation/                      # local tools, outside the wheel: python -m automation <module> (--help: the list)
+  modules/                       #   bundle_deploy (Asset Bundle), wheel_upload (wheel), scope_upload (secret scopes)
+  helpers/                       #   databricks_connection: REST gateway from .auth_databricks.yaml
 notebooks/raw/                   # one launcher notebook per job task (installs the wheel, launch(FlowClass))
 databricks.yml                   # Asset Bundle: target dev, variables
 resources/                       # unity_catalog.yml (schemas, Volumes) + one *.job.yml per job
-config.example/                  # template of config/ (git-ignored): Databricks host + token for automation
 data/events_sample.jsonl         # real envelopes of the 20 event types, produced by data-control-plane
-tests/                           # mirrors data_lakehouse/ (+ tests/bundle), pure Python (no Spark, no Databricks)
+tests/                           # mirrors data_lakehouse/ and automation/ (+ tests/bundle), pure Python (no Spark, no Databricks)
 ```
 
 Jobs so far: `lakehouse_raw_ingestion_kinesis` (stream → `lakehouse_dev.raw.kinesis_events`) and
@@ -68,28 +69,40 @@ Then update the contracts until `poetry run pytest tests/contracts` passes.
 
 ```bash
 poetry install                       # Python >= 3.12, environment in .venv/
-cp -r config.example config          # then fill in config/dev.yaml (never committed)
 poetry run pytest                    # unit tests, no Spark session, no Databricks call
 ```
 
 ## Deploy (dev)
 
-Once: install the [Databricks CLI](https://docs.databricks.com/aws/en/dev-tools/cli/install), log in with
-`databricks auth login --host <workspace URL> --profile data-lakehouse-dev`, and create the catalogs
-`lakehouse_dev`, `energy_dev`, `mobility_dev` (SQL editor: `CREATE CATALOG IF NOT EXISTS ...`).
-For the Kinesis job: secret scope `aws-kinesis` with `aws_access_key_id` / `aws_secret_access_key` of the
-IAM user `energy-lakehouse-reader-dev` (data-control-plane, `docs/deployment.md` § 2.1).
+Once: install the [Databricks CLI](https://docs.databricks.com/aws/en/dev-tools/cli/install) (no login:
+`automation bundle_deploy` gives it the host and token below) and create the catalogs `lakehouse_dev`,
+`energy_dev`, `mobility_dev` (SQL editor: `CREATE CATALOG IF NOT EXISTS ...`).
+Two local files at the repository root, git-ignored, never committed:
 
-```bash
-databricks bundle validate -t dev
-databricks bundle deploy -t dev                              # schemas, Volumes, jobs, notebooks
-poetry run python -m data_lakehouse.automation --env dev     # the wheel (needs the wheels Volume: deploy first)
+```yaml
+# .auth_databricks.yaml: read by every automation module (REST API, Databricks CLI)
+databricks:
+  host: https://dbc-xxxxxxxx-xxxx.cloud.databricks.com   # workspace URL (https only)
+  token: <personal access token>                         # Settings > Developer > Access tokens
+
+# .scope_definition.yaml: the secret scopes pushed by automation scope_upload, values in quotes
+aws-kinesis:                       # key of the IAM user energy-lakehouse-reader-dev (data-control-plane,
+  aws_access_key_id: "..."         # docs/deployment.md § 2.1), read by the Kinesis job
+  aws_secret_access_key: "..."
 ```
 
-`automation` cleans `dist/`, purges `/Volumes/lakehouse_dev/ops/wheels`, bumps the patch version, builds
-the wheel and uploads it: the Volume always holds exactly one wheel, the one the notebooks install.
-A code change only needs `automation`; a change of `resources/`, `notebooks/` or `databricks.yml` needs
-`bundle deploy`.
+```bash
+poetry run python -m automation bundle_deploy            # validate + deploy: schemas, Volumes, jobs, notebooks
+poetry run python -m automation wheel_upload --env dev   # the wheel (needs the wheels Volume: deploy first)
+poetry run python -m automation scope_upload             # the secret scopes, then a check (--check-only: check only)
+```
+
+`automation wheel_upload` cleans `dist/`, purges `/Volumes/lakehouse_dev/ops/wheels`, bumps the patch
+version, builds the wheel and uploads it: the Volume always holds exactly one wheel, the one the notebooks
+install. A code change only needs `wheel_upload`; a change of `resources/`, `notebooks/` or `databricks.yml`
+needs `bundle_deploy` (`--validate-only` checks the bundle without deploying; the CLI never reads
+`~/.databrickscfg`, so a profile of another workspace is never used). `automation scope_upload` creates the missing scopes, writes every key of the file
+(an existing value is replaced), then checks that every key is on Databricks; it never logs a value.
 
 Run the raw jobs:
 

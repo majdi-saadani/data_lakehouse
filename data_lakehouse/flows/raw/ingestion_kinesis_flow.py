@@ -38,6 +38,11 @@ class IngestionKinesisFlow(RawIngestionFlow):
         if self.parameters["initial_position"] not in INITIAL_POSITIONS:
             raise ValueError(f"initial_position must be one of {', '.join(INITIAL_POSITIONS)}")
 
+    def run(self) -> None:
+        records = self.read_records()
+        records = self.add_raw_columns(records)
+        self.write_records(records)
+
     def read_records(self) -> DataFrame:
         from pyspark.sql import functions as F
 

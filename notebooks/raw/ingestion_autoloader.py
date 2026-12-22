@@ -6,7 +6,7 @@
 
 # COMMAND ----------
 
-# Install the wheel pushed by `python -m data_lakehouse.automation`: the only wheel of the wheels Volume.
+# Install the wheel pushed by `python -m automation wheel_upload`: the only wheel of the wheels Volume.
 import glob
 import subprocess
 import sys

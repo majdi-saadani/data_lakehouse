@@ -32,6 +32,11 @@ class IngestionAutoloaderFlow(RawIngestionFlow):
         if self.parameters["file_format"] not in FILE_FORMATS:
             raise ValueError(f"file_format must be one of {', '.join(FILE_FORMATS)}")
 
+    def run(self) -> None:
+        records = self.read_records()
+        records = self.add_raw_columns(records)
+        self.write_records(records)
+
     def read_records(self) -> DataFrame:
         from pyspark.sql import functions as F
 
